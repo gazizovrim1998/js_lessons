@@ -62,27 +62,18 @@ for (let i = 1; i <= 4; i++) {
 // 5. Всё остальное выводи в console.log
 let n = 1
 while (n <= 20) {
-  if (n % 4 === 0) {
-    ++n
-  } else if (n === 19) {
-    ++n
-    break
-  } else {
-    console.log(n)
-    ++n
-  }
+  ++n
+  if (n === 19) break
+  if (n % 4 === 0) continue
+  console.log(n)
 }
 
 // ЗАДАЧА 1: Базовый синтаксис функции
 // 1. Создай функцию sayHello, которая принимает имя (name) и выводит "Привет, name!"
 // 2. Если имя не передано — используй значение по умолчанию "Гость"
 // 3. Вызови функцию 3 раза с разными аргументами
-function sayHello(name) {
-  if (name) {
-    console.log(name)
-  } else {
-    console.log('Гость')
-  }
+function sayHello(name = 'Гость') {
+  return console.log(name)
 }
 sayHello('Сергей')
 sayHello('Антон')
@@ -122,7 +113,7 @@ console.log(testScope())
 function declaration() {
   console.log('привет')
 }
-function expression() {
+const a = function expression() {
   console.log('пока')
 }
 const number = () => {
@@ -166,9 +157,10 @@ console.log(fun2())
 // 2. Например: const add5 = makeAdder(5); add5(10) → 15
 function makeAdder(n) {
   let num = 0
-  return () => num + n
+  return () => (num += n)
 }
-console.log(makeAdder(5))
+const add5 = makeAdder(5)
+console.log(add5())
 
 // ЗАДАЧА 11: Рекурсия — факториал
 // 1. Создай функцию factorial(n), которая считает факториал рекурсивно
