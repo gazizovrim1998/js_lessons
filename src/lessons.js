@@ -133,10 +133,10 @@ calc(5, 6, proizvedenie())
 // ЗАДАЧА 6: arguments — работа с неизвестным числом аргументов
 // 1. Создай функцию logAll(), которая выводит ВСЕ переданные аргументы
 // 2. Вызови её с разным количеством аргументов
-function togAll(...props) {
+function togAll(props) {
   console.log(...props)
 }
-togAll(5, 6, 'nthtnh', 'nthnt', 56)
+togAll([5, 6, 'nthtnh', 'nthnt', 56])
 
 // ЗАДАЧА 7: Замыкание — базовая практика
 // 1. Создай функцию createCounter(), которая возвращает внутреннюю функцию
@@ -155,12 +155,13 @@ console.log(fun2())
 // 1. Создай функцию makeAdder(n), которая возвращает функцию,
 //    прибавляющую к числу значение n
 // 2. Например: const add5 = makeAdder(5); add5(10) → 15
-function makeAdder(n) {
-  let num = 0
-  return () => (num += n)
+let num = 0
+function makeAdder() {
+  return (n = 0) => (num += n)
 }
-const add5 = makeAdder(5)
-console.log(add5())
+const add5 = makeAdder()
+console.log(add5(5))
+console.log(add5(10))
 
 // ЗАДАЧА 11: Рекурсия — факториал
 // 1. Создай функцию factorial(n), которая считает факториал рекурсивно
