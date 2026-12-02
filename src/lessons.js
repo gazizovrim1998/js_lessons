@@ -155,8 +155,8 @@ console.log(fun2())
 // 1. Создай функцию makeAdder(n), которая возвращает функцию,
 //    прибавляющую к числу значение n
 // 2. Например: const add5 = makeAdder(5); add5(10) → 15
-let num = 0
 function makeAdder() {
+  let num = 0
   return (n = 0) => (num += n)
 }
 const add5 = makeAdder()
@@ -184,3 +184,138 @@ function printDown(n) {
   return printDown(n - 1)
 }
 console.log(printDown(5))
+
+// ЗАДАЧА 1: Создание и базовая работа с объектами
+// 1. Создай объект user с полями: name, age, city
+// 2. Добавь метод greet(), который выводит "Привет, меня зовут имя"
+// 3. Вызови метод greet()
+const user = {
+  name: 'Сергей',
+  age: '19',
+  city: 'Москва',
+  greet: () => {
+    console.log('Привет, меня зовут'[this.name])
+  },
+}
+user.greet()
+
+// ЗАДАЧА 2: Перебор ключей и значений
+// 1. Создай объект fruits с полями: apple: 3, banana: 5, orange: 2
+// 2. Используя for...in, выведи ключи
+// 3. Используя for...in, выведи значения
+const fruits = {
+  apple: 3,
+  banana: 5,
+  orange: 2,
+}
+for (const key in fruits) {
+  console.log(key)
+  console.log(fruits[key])
+}
+// ЗАДАЧА 3: Сравнение объектов
+// 1. Создай два объекта obj1 и obj2 с одинаковыми полями и значениями
+// 2. Сравни их через == и === и выведи результат
+// 3. Объясни в комментарии почему так происходит
+const obj1 = {
+  apple: 3,
+  banana: 5,
+  orange: 2,
+}
+const obj2 = {
+  apple: 3,
+  banana: 5,
+  orange: 2,
+}
+// 2. Сравнение даст фаст т.к. ссылка на память разная
+
+// ЗАДАЧА 4: Поверхностное копирование
+// 1. Создай объект original с вложенным объектом inner = {x: 1, y: 2}
+// 2. Скопируй его через Object.assign и через spread {...original}
+// 3. Измени original.inner.x и посмотри, что произошло в копиях. Объясни результат
+const original = {
+  apple: 3,
+  banana: 5,
+  orange: 2,
+  inner: { x: 1, y: 2 },
+}
+const original2 = Object.assign({}, original)
+const original3 = { ...original }
+//original.inner.x если я поменяю это в самом оригинал объекте то поменяются все объекты, если поменяю после записи объекта 2 и 3  то поменяется только 1ый объект
+
+// ЗАДАЧА 5: Рекурсивный вывод свойств объекта
+// 1. Создай объект user со свойствами:
+// name: 'Alex'
+// age: 25
+// address: {
+// city: 'Berlin',
+// country: 'Germany'
+// }
+// 2. Напиши рекурсивную функцию printObject(obj),
+// которая принимает объект и выводит все его свойства в консоль.
+// Ожидаемый вывод:
+// name: Alex
+// age: 25
+// city: Berlin
+// country: Germany
+const user = {
+  name: 'Alex',
+  age: 25,
+  address: 'Berlin',
+  country: 'Germany',
+}
+let user2 = Object.entries({ ...user })
+function printObject(obj) {
+  if (obj.length !== 0) {
+    const [key, value] = obj.shift()
+    console.log(key + ': ' + value)
+    printObject(obj)
+  }
+}
+printObject(user2)
+// ЗАДАЧА 6: Объединение объектов
+// 1. Создай два объекта: objA = {a:1, b:2}, objB = {b:3, c:4}
+// 2. Объедини их всеми известными способами
+// 3. Выведи результат в console.log
+const objA = {
+  a: 1,
+  b: 2,
+}
+const objB = {
+  c: 4,
+  b: 3,
+}
+const objC = { ...objA, ...objB }
+console.log(objC)
+
+// ЗАДАЧА 7: Опциональная цепочка (?.)
+// 1. Создай объект user с полем profile = { email: "a@b.com" }
+// 2. Попробуй обратиться к user.profile.phone.number
+// 3. Выведи результат — убедись, что ошибок нет. Если есть, как исправить?
+const user = {
+  profile: { email: 'a@b.com' },
+}
+console.log(user.profile.phone.number)
+//Либо не искать то чего нет,либо добавить
+console.log(user.profile.phone?.number)
+
+// ЗАДАЧА 8: Деструктуризация объектов
+// 1. Создай объект person = {name: "Alice", age: 25, city: "London"}
+// 2. Вытяни name через деструктуризацию, остальное в rest
+// 3. Выведи их в console.log
+const person = {
+  name: 'Alice',
+  age: 25,
+  city: 'London',
+}
+const [name, ...rest] = person
+console.log(name, rest)
+
+// ЗАДАЧА 9: Rest и Spread
+// 1. Напиши функцию findMax(...nums), которая принимает любое количество чисел и возвращает максимальное.
+// 2. Пример ниже:
+// console.log(findMax(1, 5, 3)); // 5
+// console.log(findMax(10, 2, 8, 15)); // 15
+// console.log(findMax(-5, -2, -10)); // -2
+function findMax(...nums) {
+  return Math.max(...nums)
+}
